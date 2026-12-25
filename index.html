@@ -6,16 +6,16 @@
 <meta name="theme-color" content="#0a2228">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%2309262b%22%2F%3E%3Cg%20stroke%3D%22%23ffcf7e%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20stroke-width%3D%222.7%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2219%22%2F%3E%3Cpath%20d%3D%22M9%2028h30M15%2033h18m-19-6a10%2010%200%200%201%2020%200M24%2010v3m-11%202%202%202m20-2-2%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<title>双时之城 · 晨光接力</title>
+<title>双时之城 · 0.09 秒的晨光回信</title>
 <style>
 *{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 [hidden]{display:none!important}
 :root{--ink:#09262b;--mint:#9df6d3;--gold:#ffcf7e;--paper:#fff8e7;--u:min(1vh,.56vw);--b:clamp(46px,16.4vmin,108px);--x:max(3.6vw,env(safe-area-inset-left),env(safe-area-inset-right));--y:max(5vh,env(safe-area-inset-bottom));--line:1px solid #fff7db63}
 body,html{margin:0;background:var(--ink);color:var(--paper);font:500 16px 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
 #world,#game,#hud,#intro,#rotate,#sheet,#error,#wash{position:absolute;inset:0;width:100%;height:100%}
-#world{background:#b5ccd4 url(sky.webp) center 15% /cover}
+#world{background:#b5ccd4 url(glade.webp) center 15% /cover}
 #game{display:block}
-#intro{display:flex;align-items:center;background:linear-gradient(90deg,#031c24f7,#082832dd 23%,#0a28324d 56%,transparent 78%),linear-gradient(0deg,#051f293d,transparent 44%),url(cover.webp) center center/cover}
+#intro{display:flex;align-items:center;background:linear-gradient(90deg,#031c24f7,#082832dd 23%,#0a28324d 56%,transparent 78%),linear-gradient(0deg,#051f293d,transparent 44%),url(glade.webp) center center/cover}
 #intro article{margin-left:max(8vw,env(safe-area-inset-left));position:relative}
 .eyebrow{display:flex;gap:2.4vmin;align-items:center;color:var(--gold);font:600 clamp(10px,2.55vmin,24px) system-ui;letter-spacing:.29em}
 .dial{width:8.9vmin;height:8.9vmin;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
@@ -159,7 +159,7 @@ body.touch #game{touch-action:none}
  :root{--x:4vw;--y:max(3.2vh,env(safe-area-inset-bottom));--b:min(18vw,10.8vh)}
  #world{height:50%;top:16%;overflow:hidden;border-top:1px solid #e5c68366;border-bottom:2px solid #e5c68388}
  body{background:radial-gradient(ellipse at 50% 70%,#1a5051,#071e2c 72%)}
- #intro{align-items:flex-start;justify-content:center;background-size:100% 100%,100% 100%,auto 72%;background-position:center,center,60% 102%;background-repeat:no-repeat;background-color:#102936;background-image:linear-gradient(180deg,#0a2435 15%,#0a2435e6 31%,transparent 65%),linear-gradient(0deg,#062335e6,transparent 17%),url('cover.webp')}
+ #intro{align-items:flex-start;justify-content:center;background-size:100% 100%,100% 100%,auto 72%;background-position:center,center,60% 102%;background-repeat:no-repeat;background-color:#102936;background-image:linear-gradient(180deg,#0a2435 15%,#0a2435e6 31%,transparent 65%),linear-gradient(0deg,#062335e6,transparent 17%),url('glade.webp')}
  #intro article{text-align:center;margin:0;padding-top:max(8vh,env(safe-area-inset-top))}#intro .eyebrow,#beginRow{justify-content:center}#intro .tag{font-size:clamp(16px,4.4vw,22px)}#intro h1{font-size:14.5vw;margin:2.3vh 0}
  #credit{right:auto;bottom:max(4vh,env(safe-area-inset-bottom));font-size:14px}
  #hud .top{top:max(1.6vh,env(safe-area-inset-top));gap:1vw}
@@ -178,7 +178,7 @@ body.touch #game{touch-action:none}
 }
 @media(max-height:330px) and (orientation:landscape){#hint{font-size:13px}#pipes{gap:2vmin}#sheet{gap:1.25vmin}#options button{min-height:32px}}
 
-#world{isolation:isolate}#hud{z-index:2}#intro,#sheet,#error{z-index:4}#hud button,#target{pointer-events:auto}#kbd{align-items:center}#kbd span{font-size:clamp(14px,1.65vmin,19px);color:#f6f6e7;background:#0d2035e8;padding:.65em 1em;border-radius:9px}
+#world{isolation:isolate}#hud{z-index:2}#intro,#sheet,#error{z-index:4}#hud button,#target{pointer-events:auto}#kbd{align-items:center}#kbd>span{font-size:clamp(14px,1.65vmin,19px);color:#f6f6e7;background:#0d2035e8;padding:.65em 1em;border-radius:9px}
 #sheet,#challenge{-webkit-backdrop-filter:blur(6px)}#play:disabled,#select:disabled{opacity:.7}
 #options button{white-space:nowrap}
 @media(orientation:portrait){#hint,body:not(.touch) #hint{width:96vw;color:white;text-shadow:none}#sheet .row button{font-size:15px;padding:.76em 1em}#options{gap:.7em}#sheet{padding:1vh}#task{max-width:95vw}}
@@ -189,21 +189,154 @@ body:not(.touch) #move{display:none}
 @media(orientation:portrait) and (max-height:650px){#sheet .row button{padding:.5em .82em}#options{gap:5px}#intro article{padding-top:60px}#intro h1{font-size:12vw}}
 @media(orientation:landscape) and (max-aspect-ratio:17/10){#know{top:calc(15vh + 39px)}}
 @media(orientation:portrait) and (min-aspect-ratio:3/4){#intro article{padding-top:5vh}#intro h1{font-size:10.5vw}#beginRow{margin-top:3vh}}
+
+#intro{background-color:#092534;background-image:linear-gradient(90deg,#021c29f2,#062833d9 24%,#06213468 53%,transparent 80%),linear-gradient(0deg,#061a31aa,transparent 36%),url(glade.webp);background-position:center,center,75% center}
+#intro h1{font-size:clamp(48px,12.1vmin,132px);margin:2.8vmin 0 3vmin;text-shadow:0 4px 19px #062b3a}
+#intro #fromHome{color:#ffdd99;font-size:clamp(13px,3vmin,23px);letter-spacing:.12em}
+#intro .tag{max-width:min(45vw,21em);letter-spacing:.055em;margin-top:1.1vmin;font-size:clamp(15px,3.6vmin,27px);line-height:1.65}
+#intro #beginRow{margin-top:4.6vmin}
+#credit{background:#092431e0;color:#ffe4aa;border:1px solid #ffcf7d79;border-radius:6px;font-weight:600}
+#cards{position:absolute;top:max(4vh,env(safe-area-inset-top));right:calc(var(--x) + 6.6em);font-size:clamp(15px,2.6vmin,22px);min-height:42px;padding:.65em 1em;border-radius:5em;background:#092833df}
+#world{overflow:hidden;background:#062c3a}#vista{position:absolute;inset:-6%;background:#19565a url(glade.webp) center 35% /cover no-repeat;will-change:transform;transition:filter .5s}
+#world[data-zone="2"] #vista{background-image:url(plant.webp);background-position:66% 25%}
+#world[data-zone="3"] #vista{background-image:url(dawn.webp)}
+#world.moon #vista{filter:hue-rotate(12deg) saturate(1.16) brightness(.78)}
+#world:after{background:radial-gradient(ellipse at 50% 45%,transparent 37%,#00243851 84%,#021222a8 112%),linear-gradient(0deg,#02152b65,transparent 34%);pointer-events:none}
+#world.still:after{box-shadow:inset 0 0 16vmin #5df8fa9e}#world.ouch:after{box-shadow:inset 0 0 9vmin #f57a5db0}
+#world.warning #target{background:#ffae72}#hud.combat #use{background:#ffe8a6;box-shadow:0 0 0 5px #ffbd5461}#hud.combat #use.cooling{opacity:.62}
+#medal{cursor:pointer;pointer-events:auto;padding:1.35vmin 2.4vmin;gap:.1em}
+#praise{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);font-size:clamp(15px,3.7vmin,27px);color:#ffefbc;font-weight:740;text-align:center;display:flex;align-items:center;gap:.6em;white-space:nowrap;letter-spacing:.04em;padding:.36em 1.15em .46em;border-radius:3em;background:linear-gradient(115deg,#073638f5,#052331f2);box-shadow:0 5px 20px #06182745,0 0 17px #ffeba13d;border:1px solid #ffdf95aa;z-index:3}
+#amount{font:800 1.2em system-ui;color:#95ffd8}
+#praise.pop{animation:appear 1.67s ease both}
+@keyframes appear{0%{opacity:0;transform:translate(-50%,25%) scale(.63)}16%{opacity:1;transform:translate(-50%,-28%) scale(1.04)}30%,79%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-115%)}}
+#medal.paid{animation:paid .58s ease}
+@keyframes paid{42%{background:#155047;box-shadow:0 0 13px #ffe5a3;transform:scale(1.09)}}
+.fireflies{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8}
+.fireflies i{position:absolute;top:52%;left:45%;height:1.9vmin;width:.8vmin;border-radius:60% 12%;background:#ffda88;box-shadow:0 0 12px #ffde9b;animation:flit .83s var(--delay) ease-out both}
+.fireflies i:nth-child(odd){background:#aaffdc}
+@keyframes flit{0%{opacity:0;transform:scale(0)}23%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(290deg) scale(.46);opacity:0}}
+#chrono,#dispatch{display:flex;justify-content:center;align-items:center;gap:5vmin;width:100%;height:100%;padding:max(2.4vmin,env(safe-area-inset-top)) var(--x) max(2.4vmin,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 32% 50%,#1277779e,#061928ee 79%),repeating-linear-gradient(115deg,#ffffff06 0 1px,transparent 1px 36px)}
+#instrument{width:min(84vmin,42vw,644px);aspect-ratio:1;position:relative;cursor:grab;filter:drop-shadow(0 10px 24px #00141fa1)}
+#dialCopy,.dispatchCopy{width:min(44vw,560px);display:flex;flex-direction:column;align-items:flex-start;gap:3.5vmin}
+.overline{font-size:clamp(13px,3.15vmin,22px);font-weight:bold;letter-spacing:.13em;color:var(--gold)}
+#challenge h2{margin:0;font-weight:800}
+#dialTitle,#whereTo{font:700 clamp(27px,7.9vmin,64px) 'Songti SC',SimSun,serif;letter-spacing:.06em}
+#dialGuide,.dispatchCopy p{font-size:clamp(15px,3.6vmin,25px);margin:0;line-height:1.55;color:#f6f4db;max-width:19em}
+#rocker{display:flex;gap:3vmin;align-items:center;font-size:clamp(16px,3.8vmin,26px);color:#b7ffe3}
+#rocker button{background:#17444c;border:1px solid #e8ca8988;border-radius:50%;width:clamp(52px,13vmin,84px);height:clamp(52px,13vmin,84px);color:#ffe7b6;font-size:1.8em;line-height:1}
+#rocker button:active,.gift:active{transform:scale(.91);background:#246561}
+#inf{font-size:clamp(12px,2.8vmin,18px);color:#abd6cc;letter-spacing:.055em;padding-top:2vmin;border-top:1px solid #b8e7d539}
+#ringA,#ringB{transition:transform .19s cubic-bezier(.21,.8,.27,1.2)}
+#instrument .lit{filter:drop-shadow(0 0 5px #9affe1)}
+#countScreen{position:absolute;inset:30%;border-radius:50%;font:800 clamp(24px,9.4vmin,68px) system-ui;color:#fff4be;align-items:center;justify-content:center;flex-direction:column;display:none;line-height:1.04;text-shadow:0 0 13px #ffb75380}
+#countScreen span{font-size:.43em;margin-top:.28em}
+#rays{opacity:0}
+.firing #rays{opacity:.85;animation:orbit 12s linear infinite}
+.firing #glass{opacity:0}.firing #countScreen{display:flex}.litUp #instrument{filter:drop-shadow(0 0 20px #ffebb471)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+#map{position:relative;width:min(48vw,100vmin,635px);aspect-ratio:5/4;overflow:hidden;border-radius:4vmin;border:2px solid #71a795;box-shadow:0 15px 49px #0005}
+#map>svg{display:block;width:100%;height:100%}
+#checkStore{color:var(--gold)!important}
+.shop{position:absolute;transform:translate(-50%,-50%);flex-direction:column;gap:2px;background:none;border:none;box-shadow:none;width:38%;font-size:clamp(13px,3.3vmin,21px)}
+.shop svg{width:52%;filter:drop-shadow(0 4px 4px #0006)}
+.shop span{background:#072438;padding:.28em .5em;border-radius:8px;border:1px solid #f2fed89e;white-space:nowrap}
+.shop[data-shop="0"]{top:24%;left:25%}.shop[data-shop="1"]{top:24%;left:75%}.shop[data-shop="2"]{top:65%;left:75%}
+.shop.miss span{color:#ffa589}
+.shop.picked span,.shop.aim span{background:var(--gold);color:var(--ink)}
+.shop.picked svg{filter:drop-shadow(0 0 15px #ffdc97)}
+#journal,#result,#talent{gap:2.35vmin;max-width:min(92vw,870px);padding:4.2vmin 6.5vmin}
+#result{background:linear-gradient(130deg,#153f48,#071e2f);border:1.5px solid #efc272}
+#receiptArt{width:clamp(101px,26vmin,240px);border:4px solid #ffedc2;box-shadow:0 6px 17px #00112373;transform:rotate(-3deg)}
+#receiptArt svg,.sticker svg{display:block;width:100%}
+#result.golden{box-shadow:0 0 48px #ffd36c6b,inset 0 0 0 5px #503b21,inset 0 0 0 7px #ffcd82}
+#result.golden #receiptArt,.sticker.golden{border-color:#ffc057;box-shadow:0 0 16px #ffca6d91}
+#stampStory{max-width:31em}#progressStory,#earnRule{font-size:clamp(13px,3vmin,21px)!important;color:#ffdd98!important}
+#result #stampData{font-size:clamp(15px,3.5vmin,24px)}
+#stickerList,#gifts{display:flex;gap:2vmin}
+.sticker{width:min(22vw,200px);padding:1vmin;background:#15444d;border:1px solid #8de8c6;border-radius:9px;font-size:clamp(13px,2.7vmin,19px)}
+.sticker b,.sticker span{display:block;margin:.36em 0}
+.sticker span{color:#ffdb89;font-size:.9em}
+.sticker.missing svg{filter:grayscale(1) brightness(.61)}
+.gift{min-width:125px;width:27vw;max-width:280px;flex-direction:column;padding:3vmin;gap:.65em;font-size:clamp(15px,3.4vmin,23px);color:#cde8df}
+.gift b{color:var(--gold);font-size:1.38em}.gift svg{width:clamp(44px,13vmin,116px)}
+#challenge #cancel{z-index:3}
+#result #deliver{height:auto;min-height:43px;padding:2.1vmin 4vmin}
+@media (orientation:portrait){
+ #intro{background-image:linear-gradient(180deg,#061f2dfc 4%,#082c3aee 31%,#09253683 49%,transparent 62%),linear-gradient(0deg,#061f32cc 1%,transparent 18%),url(glade.webp);background-position:center,center,68% bottom;background-size:100% 100%,100% 100%,auto 68%;background-repeat:no-repeat}
+ #intro article{padding-top:max(10vh,calc(env(safe-area-inset-top) + 49px))}
+ #intro h1{font-size:14vw;margin:1.8vh 0}#intro .tag{max-width:87vw;font-size:clamp(15px,4.2vw,22px);margin:1vh auto}#beginRow{margin-top:2.5vh!important}
+ #cards{top:max(1.3vh,env(safe-area-inset-top));left:var(--x);right:auto;min-height:42px;font-size:15px}
+ #medal{top:17%;font-size:13px}#know{top:23%}
+ #chrono,#dispatch{flex-direction:column;gap:3vh;padding-top:max(5vh,env(safe-area-inset-top))}
+ #instrument{width:min(82vw,44vh,600px)}
+ #dialCopy,.dispatchCopy{align-items:center;width:90vw;text-align:center;gap:1.8vh}
+ #dialGuide,.dispatchCopy p{font-size:clamp(15px,4.1vw,24px)}
+ #countScreen{font-size:min(10vw,5.5vh)}
+ #map{width:min(90vw,60vh)}.shop{font-size:clamp(13px,3.6vw,22px)}
+ #dispatch{padding-top:9vh}#gifts .gift{width:37vw}
+ #result,#journal,#talent{max-width:92vw;gap:2.2vh;padding:4vh 4vw}
+ .sticker{width:25vw}#journal h2{font-size:clamp(22px,6vw,34px)}
+ #receiptArt{width:min(45vw,34vh)}
+ #praise{top:31%;font-size:14px} .fireflies i{top:42%}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #challenge #result,#journal{gap:1.8vmin;padding:3.3vmin 4vmin}
+ #cancel{top:1.8vh;right:2vw}
+ #stampStory{font-size:14px}
+ #countScreen{font-size:8vmin}
+ #journal .sticker{width:33vmin}#journal p{font-size:14px}
+}
+@media(orientation:landscape) and (min-aspect-ratio:18/10){#task{max-width:45vw;font-size:clamp(14px,3.1vmin,24px)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+#introShare,#cards{z-index:6}
+#intro #requestLine{text-wrap:balance;line-height:1.68;font-weight:540}
+#intro #fromHome{color:#ffe0a0}
+#intro #fromHome:before{content:"✦　";color:#92f7ca}
+#praise{pointer-events:none}
+#world.combat-ready #target{border-color:#fff8e8;box-shadow:0 0 0 4px #ffb86975,0 0 24px #ffaa59ac}
+#chrono{background:radial-gradient(ellipse at 32% 50%,#13646795,#061928f5 81%),linear-gradient(0deg,#071d29de,#082f3f96),url(plant.webp) center /cover}
+#dispatch{background:linear-gradient(100deg,#031b29e8,#07383dd4),url(dawn.webp) center/cover}
+#rays path{transition:opacity .12s}
+#hud.combat #hint{border-color:#ffd492;color:#fff8ee}
+#hud.combat #task{border-color:#f8ae77}
+#target{min-width:76px}
+#wind{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#wind i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fffaab;box-shadow:0 0 8px 1px #fff9b087;animation:drift 9s ease-in-out infinite both}
+#wind i:nth-child(3n){background:#bcfffb;box-shadow:0 0 9px 2px #4cdff2aa;width:3px;height:3px}
+#wind i:nth-child(5n){width:7px;height:4px;border-radius:93% 15%;background:#ffcb98}
+@keyframes drift{0%{transform:translate(-7vw,9vh) rotate(0);opacity:0}30%,62%{opacity:.94}100%{transform:translate(8vw,-20vh) rotate(258deg);opacity:0}}
+@media(orientation:landscape){#praise{left:79%;top:25%;font-size:clamp(13px,3.18vmin,22px)}#credit{right:var(--x)}}
+@media(orientation:landscape) and (max-width:730px){#praise{top:37%;left:80%;font-size:13px}}
+@media(orientation:portrait){#praise{top:23%;left:64%}#hud.combat #task{font-size:clamp(13px,3.73vw,20px)} #intro #requestLine{max-width:79vw}}
+@media(orientation:portrait) and (max-height:700px){#intro h1{font-size:12vw}#intro article{padding-top:max(10vh,calc(env(safe-area-inset-top) + 41px))}#cards{font-size:14px}#medal{font-size:12px}#intro #requestLine{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#wind{display:none}}
+
+.shining{fill:#fff7be;filter:drop-shadow(0 0 4px #ffc03d)}
+#play:disabled{position:relative;overflow:hidden}
+#play:disabled:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,#fff9,transparent 65%);animation:ready 1.8s linear infinite}
+@keyframes ready{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#wind i{will-change:transform}
+#intro .tag{min-height:2.8em}
+#chrono.litUp #dialTitle{color:#ffebad}#chrono.litUp #countTime{animation:chime .56s ease}
+@keyframes chime{40%{transform:scale(1.2);text-shadow:0 0 16px #ffd795}}
+@media(orientation:landscape) and (max-height:360px){#intro article{margin-left:max(5.8vw,env(safe-area-inset-left))}#intro h1{font-size:45px}#intro #beginRow{margin-top:3.5vh}#introShare,#cards{top:1.7vh;font-size:13px}#intro #requestLine{font-size:13.5px}#credit{font-size:11px}}
+
 </style></head>
 <body>
-<div id="world"><canvas id="game"></canvas><div id="wash"></div><button id="target" hidden></button></div>
+<div id="world"><div id="vista"></div><canvas id="game"></canvas><div id="wind"></div><div id="wash"></div><button id="target" hidden></button></div>
 <div id="hud" hidden>
 <div class="top">
 <div id="chapter"><b id="num">01</b><span id="name">晨露牧场</span><i id="progress"></i></div>
 <button data-key="R">复位</button><button id="time">自然时间</button><button id="pause" aria-label="暂停和选关"></button></div>
-<div id="medal"></div><div id="move" class="pad"><button aria-label="向左" data-key="Left"></button><button aria-label="向右" data-key="Right"></button><button data-key="Up" aria-label="向远处"></button><button data-key="Down" aria-label="向近处"></button></div>
+<button id="medal" aria-label="查看委托和回信"></button><div id="praise" hidden aria-live="polite"><b id="amount"></b><span id="earned"></span></div><div id="move" class="pad"><button aria-label="向左" data-key="Left"></button><button aria-label="向右" data-key="Right"></button><button data-key="Up" aria-label="向远处"></button><button data-key="Down" aria-label="向近处"></button></div>
 <div id="acts" class="pad"><button id="flip" data-key="Q">切换</button><button id="use" data-key="E">互动</button><button id="boost" data-key="LeftShift">加速</button><button id="jump" data-key="SpaceBar">跳跃</button></div>
 <div id="hint"></div><div id="task"><b id="step"></b><span id="mission"></span></div><div id="know" hidden></div>
-<div id="kbd"><span><kbd>W A S D</kbd> 移动</span><button data-short="Q"><kbd>Q</kbd>切换时间</button><button data-short="E"><kbd>E</kbd>互动</button><button data-short="LeftShift"><kbd>Shift</kbd>加速</button><button data-short="SpaceBar"><kbd>空格</kbd>跳跃</button></div></div>
-<section id="intro"><button id="introShare" aria-label="分享游戏" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span id="shareText">分享</span></button><article>
+<div id="kbd"><span><kbd>W A S D</kbd> 移动</span><button data-short="Q"><kbd>Q</kbd>切换时间</button><button data-short="E"><kbd>E</kbd>互动 / 铃击</button><button data-short="LeftShift"><kbd>Shift</kbd><span id="boostKey">加速</span></button><button data-short="SpaceBar"><kbd>空格</kbd>跳跃</button></div></div>
+<section id="intro"><button id="cards" disabled>回信 0/3</button><button id="introShare" aria-label="分享游戏" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span id="shareText">分享</span></button><article>
 <div class="eyebrow"><svg class="dial" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/><path d="M5 26h34m-26 5h18m-12 4h6M12 26a10 10 0 0 1 20 0M22 7v5m-12 1 4 4m20-4-4 4M7 20l3 1m27-1-3 1"/></svg>ECHOES OF DAWN</div>
-<h1>双时之城</h1><p class="tag">跟着小悦穿过草叶和齿轮<br>把太行山的清晨送进城市</p>
-<div id="beginRow"><button id="play" class="cta" disabled>准备中</button><button disabled id="select">选关</button></div></article><div id="credit">晨光接力　/　全三关</div></section>
+<h1>双时之城</h1><b id="fromHome">小满　·　晨光便利店</b><p class="tag" id="requestLine">“妈妈刚下夜班，帮她留一瓶鲜奶吧。”</p>
+<div id="beginRow"><button id="play" class="cta" disabled>载入中</button><button disabled id="select">选关</button></div></article><div id="credit">0.09 秒，锁住鲜活</div></section>
 <section id="sheet" hidden>
 <div class="eyebrow">双时之城　/　晨光接力</div><h2 id="title">旅程暂停</h2>
 <p id="desc">上、下靠近两侧晨光，左右前进和后退<br>自然时间找线索，城市时间开机器</p>
@@ -222,9 +355,68 @@ body:not(.touch) #move{display:none}
  <p>点管件转动 90°，让鲜奶<br>从左侧入口流到右侧出口。</p><p id="flowText"></p>
  <button id="tipPipe">提示下一块</button></div>
  <div id="puzzle"><span>入</span><div id="grid"></div><span>出</span></div></section>
- <section id="result" hidden class="test"><div class="smallcap">双 时 之 城　·　交 接 记 录</div>
- <h2 id="stampTitle"></h2><p id="stampStory"></p><b id="stampData"></b>
+ <section id="chrono" hidden>
+ <div id="instrument" aria-label="双层时间环，左右拖动使亮点移向顶部金色指针">
+  <svg viewBox="-190 -190 380 380" width="100%" height="100%" aria-hidden="true">
+   <defs>
+    <radialGradient id="teal"><stop stop-color="#166d71"/><stop offset=".67" stop-color="#0b3641"/><stop offset="1" stop-color="#041c28"/></radialGradient>
+    <linearGradient id="cream"><stop stop-color="#b0c9c4"/><stop offset=".35" stop-color="#fffee7"/><stop offset="1" stop-color="#dbd9b9"/></linearGradient>
+    <linearGradient id="brass"><stop stop-color="#b97848"/><stop offset=".5" stop-color="#fff1bd"/><stop offset="1" stop-color="#df9546"/></linearGradient>
+   </defs>
+   <circle r="173" stroke="url(#brass)" fill="url(#teal)" stroke-width="4"/>
+   <g id="divisions"></g><path d="M0-166V-84" stroke="#fff4cd" stroke-dasharray="3 5" stroke-width="3"/>
+   <g id="ringB"></g><g id="ringA"></g>
+   <path d="M-13-183H13L0-163Z" fill="#ffe294" stroke="#fffad1" stroke-width="2"/>
+   <circle r="76" fill="#042632" stroke="#47757a" stroke-width="2"/>
+   <circle id="pulseLine" r="72" pathLength="100" fill="none" stroke-width="6" stroke="#fff1bd" transform="rotate(-90)" stroke-dasharray="0 100"/>
+   <g id="glass"><ellipse cy="65" rx="45" ry="7" fill="#00161b" opacity=".6"/><path d="M-19-56H19V-36Q33-25 33-10V49Q33 60 22 60H-22Q-33 60-33 49V-10Q-33-24-19-36Z" fill="url(#cream)" stroke="#fff9d8" stroke-width="2"/><path d="M-24-18Q-28-5-26 43" fill="none" stroke="white" stroke-width="3"/><rect x="-34" y="-12" width="68" height="49" rx="4" fill="#095460"/><path d="M-34-8Q0-3 34-8M-34 32Q0 37 34 32" stroke="#ffcf78" stroke-width="2" fill="none"/><text x="0" y="19" text-anchor="middle" fill="white" font-size="18" font-weight="800">悦鲜活</text><rect x="-23" y="-62" width="46" height="13" rx="4" fill="#f6fcf2" stroke="#ffd083" stroke-width="2"/><path d="M-19-44H19" stroke="#03888b" stroke-width="5"/></g>
+   <g id="rays"></g>
+  </svg>
+  <div id="countScreen"><strong id="countTime">0.00</strong><span>秒</span></div>
+ </div>
+ <div id="dialCopy">
+  <div class="overline" id="dialTag">鲜奶工厂　/　时间调度台</div>
+  <h2 id="dialTitle">校准时间环</h2>
+  <p id="dialGuide"></p>
+  <div id="rocker"><button id="anti" aria-label="逆时针转一格">↶</button><b id="tuning"></b><button id="cw" aria-label="顺时针转一格">↷</button></div>
+  <button class="cta" hidden id="pulseStart">启动锁鲜</button>
+  <div id="inf">INF 0.09 秒超瞬时杀菌技术</div>
+ </div>
+</section>
+<section id="dispatch" hidden>
+ <div class="dispatchCopy">
+  <div class="overline">最后一站　/　城市派送</div>
+  <h2 id="whereTo"></h2><p id="requester"></p>
+  <p id="checkStore">按来信上的店名，点选收货地点。</p>
+ </div>
+ <div id="map" aria-label="城市配送图">
+ <svg viewBox="0 0 400 320" aria-hidden="true">
+  <defs><pattern id="blocks" width="100" height="80" patternUnits="userSpaceOnUse"><rect x="7" y="7" width="86" height="66" rx="8" fill="#265858"/><path d="M18 18h36v34H18zM59 19h24v47H59Z" fill="#386968"/><circle cx="24" cy="61" r="6" fill="#4a8276"/></pattern></defs>
+  <rect width="400" height="320" fill="#102e3b"/><rect width="400" height="320" fill="url(#blocks)"/>
+  <path d="M235-20 Q230 90 157 143 T130 340" fill="none" stroke="#167789" stroke-width="31"/>
+  <path d="M0 80H400M0 240H400M200 0V320M0 160H400M100 0V320M300 0V320" stroke="#12323f" stroke-width="13"/>
+  <path d="M0 80H400M0 240H400M200 0V320M0 160H400M100 0V320M300 0V320" stroke="#719197" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path id="mapRoute" pathLength="100" fill="none" stroke="#ffdf90" stroke-linejoin="round" stroke-linecap="round" stroke-width="6" stroke-dasharray="100" stroke-dashoffset="100"/>
+  <circle cx="200" cy="240" r="10" fill="#9bffd9" stroke="#14485d" stroke-width="3"/>
+  <rect x="147" y="256" width="106" height="29" rx="14" fill="#061c26"/><text x="200" y="276" font-size="16" font-weight="700" fill="#c7ffe4" text-anchor="middle">冷链车</text>
+ </svg>
+ <button class="shop" data-shop="0"></button><button class="shop" data-shop="1"></button><button class="shop" data-shop="2"></button>
+ </div>
+</section>
+<section id="journal" class="test" hidden>
+ <div class="overline">调度手册　/　委托与回信</div><h2 id="journalTitle"></h2>
+ <p id="journalStory"></p><div id="stickerList"></div>
+ <p id="earnRule">三关送达获 100 能量，集齐 3 枚晨光可得金边回信。</p>
+ <button class="cta" id="closeJournal">返回</button>
+</section><section id="talent" class="test" hidden>
+ <div class="overline">林谷的赠礼　·　本次委托生效</div><h2>雾散了，选一片叶子</h2>
+ <div id="gifts">
+ <button id="ward" class="gift"><svg viewBox="0 0 86 90"><path d="M43 4Q56 17 78 18Q82 56 43 85Q5 56 8 18Q30 17 43 4Z" fill="#1e7770" stroke="#a3fadc" stroke-width="3"/><path d="M26 56Q12 26 63 18Q61 62 33 57L43 42Z" fill="#a3fadc"/><path d="M24 67L54 29" stroke="#d2ffd8" stroke-width="3"/></svg><b>叶盾</b><span>每场抵挡<br>一次攻击</span></button>
+ <button id="rapid" class="gift"><svg viewBox="0 0 86 90"><g fill="#ffbc63"><path d="M11 65Q30 52 35 32Q46 8 65 23Q79 37 58 49Q39 55 11 65Z"/><path d="M20 78L56 58L79 53L55 70Z" fill="#ffe8af"/></g><circle cx="53" cy="34" r="9" fill="#ffffc8"/></svg><b>疾铃</b><span>缩短铃击<br>发射间隔</span></button>
+ </div><p>点选一项，或按左、右方向键。</p>
+</section><section id="result" hidden class="test"><div class="smallcap" id="stampKicker"></div><div id="receiptArt"></div>
+ <h2 id="stampTitle"></h2><p id="stampStory"></p><b id="stampData"></b><span id="progressStory"></span>
  <div class="row"><button class="cta" id="deliver">下一站</button><button id="finishMenu">选关</button></div></section>
  <button id="cancel">暂停</button>
 </div>
-<script defer src="play.js"></script></body></html>
+<script defer src="play.js?v=grove09"></script></body></html>
