@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a2228">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%2309262b%22%2F%3E%3Cg%20stroke%3D%22%23ffcf7e%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%20stroke-width%3D%222.7%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2219%22%2F%3E%3Cpath%20d%3D%22M9%2028h30M15%2033h18m-19-6a10%2010%200%200%201%2020%200M24%2010v3m-11%202%202%202m20-2-2%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<title>双时之城 · 0.09 秒的晨光回信</title>
+<title>双时之城 · 林谷铃战与 0.09 秒的晨光回信</title>
 <style>
 *{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 [hidden]{display:none!important}
@@ -322,22 +322,87 @@ body:not(.touch) #move{display:none}
 @keyframes chime{40%{transform:scale(1.2);text-shadow:0 0 16px #ffd795}}
 @media(orientation:landscape) and (max-height:360px){#intro article{margin-left:max(5.8vw,env(safe-area-inset-left))}#intro h1{font-size:45px}#intro #beginRow{margin-top:3.5vh}#introShare,#cards{top:1.7vh;font-size:13px}#intro #requestLine{font-size:13.5px}#credit{font-size:11px}}
 
+
+#paint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#intro{background:#061811 linear-gradient(90deg,#03151070,transparent 70%),url(grove.webp) center /cover;background-color:#061811;background-image:linear-gradient(90deg,#020f0fea,#031c145f 35%,transparent 65%),url(grove.webp);background-size:cover;background-position:center}
+#intro h1{font-size:0;line-height:1;margin:2vh 0 3vh;filter:drop-shadow(0 4px 14px #000a)}
+#intro h1 img{display:block;width:min(43vw,83vh,660px);margin-left:-3%}
+#intro article{margin-left:7vw}
+#intro .eyebrow{color:#bfdcc1;font-weight:500;letter-spacing:.18em}
+#intro #fromHome{color:#f2cc81}
+#intro .tag{color:#fff6dc;text-shadow:0 1px 6px #061410}
+#intro #play,#pulseStart,#deliver,#hit,.cta{border:1px solid #ffe5a2;background:linear-gradient(#ffe7a8,#edbc69 75%,#d49543);box-shadow:0 3px 0 #78512d,0 0 25px #ffbb492a,inset 0 0 0 3px #87521450;color:#301f13}
+#select,#introShare,#cards,#options button:not(.cta),#chapter,#hud .top>button,#medal,#task,#hint{background:#0a201de6;border:1px solid #c9a8658a;color:#f2eecf}
+#intro #select{border-color:#b5a46d}
+#intro #credit{color:#f9dba5}
+#world[data-zone="1"] #vista{background-image:url(grove.webp);background-position:52% 51%}
+#game{filter:saturate(.91) brightness(.91)}
+#hud.combat #task{color:#ffeabe;border-color:#f9d9988c}
+#world.in-fight #target,#hud.combat #medal,#hud.combat #time,#hud.combat #flip{visibility:hidden}
+#hud.combat #chapter,#hud.combat [data-key="R"]{display:none}
+#hud.combat #task{position:absolute;left:50%;top:max(2.8vh,env(safe-area-inset-top));transform:translateX(-50%);font-size:clamp(12px,2.9vmin,23px)}
+#hud.combat #move button,#hud.combat #acts button{background:radial-gradient(circle at 35% 12%,#69ac9566,#033934ac);border:1px solid #8dd0adbb;color:#f4ffda;box-shadow:inset 0 0 0 3px #091c193f,0 3px 8px #06231c4d;text-shadow:0 2px 4px #001c16}
+#hud.combat #acts #use{background:linear-gradient(#c1f9ca,#7fcdae);box-shadow:0 0 0 3px #483518,0 0 0 5px #e4b46b,0 0 18px #6effad5c;color:#082019;font-weight:800;text-shadow:none;transform:scale(1.08)}
+#hud.combat #acts #use.chance{background:#ffdb89;box-shadow:0 0 0 4px #fff0c7,0 0 21px #fc7012}
+#hud.combat #acts #use.on{transform:scale(.96)}
+#leaves{position:absolute;top:max(4.5vh,env(safe-area-inset-top));left:5%;display:none;gap:1.45vmin;pointer-events:none}
+#hud.combat #leaves{display:flex}
+#leaves i{height:4.3vmin;width:4.3vmin;background:linear-gradient(45deg,#6e9a43 47%,#fff9dc 48% 52%,#a4c970 53%);border:2px solid #fff5ca;border-radius:70% 10% 70% 10%;box-shadow:0 1px 6px #152815;transform:rotate(-45deg)}
+#leaves .spent{background:#08231990;border-color:#c0b99b}
+#chrono{background:linear-gradient(90deg,#0823179e,#031711e3 61%,#08190cf5),url(brass.webp) center / cover}
+#instrument:before{content:'';position:absolute;inset:2%;background:url(dial.webp) center /cover;clip-path:circle(48.5%);z-index:-1}
+#instrument{isolation:isolate}
+#chrono #dialTitle{font-family:Georgia,STSong,serif;color:#fff0bb}
+#chrono #dialTag{color:#efc579}
+#chrono #countScreen{color:#fff4bd}
+#chrono .tickGem.shining{fill:#fff9cc;filter:drop-shadow(0 0 4px #ffcb52)}
+#mill,#pipes,#journal,#result,#talent,#sheet{border-color:#bea05f73}
+#challenge{background-color:#00150eda}
+@media(orientation:portrait){
+ #intro{background-image:linear-gradient(180deg,#011b15 0%,#061b14eb 31%,#08201363 50%,transparent 65%,#031a1594),url(grove.webp);background-size:100% 100%,auto 71%;background-position:center,69% bottom;background-repeat:no-repeat}
+ #intro article{margin:0 auto}
+ #intro h1 img{width:min(78vw,45vh);margin:auto}
+ #intro h1{margin:1.3vh 0}
+ #hud.combat #task{top:max(8vh,env(safe-area-inset-top))}
+ #hud.combat #leaves{top:max(3vh,env(safe-area-inset-top))}
+ #chrono{background:linear-gradient(#042615b3,#01100bf5 70%),url(brass.webp) center/cover}
+}
+
+#tryBell{font-size:clamp(15px,2.85vmin,24px);border-radius:8vmin;border:1px solid #bc9a59;background:#0c2c21cc;color:#f8eabd;min-height:44px;padding:0 3.1vmin;height:11vmin}
+#tryBell:disabled{opacity:.56}
+#trialResult{position:absolute;z-index:10;inset:0;background:radial-gradient(ellipse,#14352ee8,#001509f5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.3vmin;color:#fff0cc}
+#trialResult h2{color:#f8dfa7;margin:0;font-size:clamp(26px,7vmin,62px)}
+#trialResult .row{display:flex;justify-content:center;gap:2vw;flex-wrap:wrap}#best{color:#96ffc9}#trialStats,#best{font-size:clamp(15px,3.5vmin,32px)}
+#trialResult button:not(.cta){background:#09382e;color:#ffecc1;border-color:#ceb678}
+#hud.combat #praise{display:none}#hud.combat #leaves{background:transparent;border:none;box-shadow:none}
+#hud.combat #leaves i{transform:rotate(-15deg)}
+#hud.trial #kbd [data-short="Q"],#hud.trial #move [data-key="Down"],#hud.trial #move [data-key="Up"]{visibility:hidden}
+#homeChild{position:absolute;z-index:0;left:calc(50% + max(21vw,37.45vh));top:calc(50% + max(15.09vw,26.9vh));height:max(8vw,14.27vh);aspect-ratio:1;background:url(run.webp) 0 0/400% 200% no-repeat;transform:translate(-52%,-100%);filter:drop-shadow(0 3px 3px #12201090)}
+@media(orientation:portrait){
+ #homeChild{left:calc(69% + 2.54vh);top:83.55%;height:10vh}
+ #tryBell{font-size:15px;height:54px;padding:0 3vw}
+ #intro #beginRow{gap:2vw}#intro #beginRow button{padding:0 3.4vw;font-size:clamp(14px,4vw,18px)}
+ #intro #requestLine{width:85vw}
+}
+@media(orientation:portrait) and (max-height:650px){#tryBell{height:44px}}
+@media(orientation:landscape) and (min-aspect-ratio:5/2){#homeChild{display:none}}
+
 </style></head>
 <body>
-<div id="world"><div id="vista"></div><canvas id="game"></canvas><div id="wind"></div><div id="wash"></div><button id="target" hidden></button></div>
+<div id="world"><div id="vista"></div><canvas id="game"></canvas><canvas id="paint" aria-hidden="true"></canvas><div id="wind"></div><div id="wash"></div><button id="target" hidden></button></div>
 <div id="hud" hidden>
 <div class="top">
-<div id="chapter"><b id="num">01</b><span id="name">晨露牧场</span><i id="progress"></i></div>
+<div id="leaves" aria-label="三片护身叶"><i></i><i></i><i></i></div><div id="chapter"><b id="num">01</b><span id="name">晨露牧场</span><i id="progress"></i></div>
 <button data-key="R">复位</button><button id="time">自然时间</button><button id="pause" aria-label="暂停和选关"></button></div>
 <button id="medal" aria-label="查看委托和回信"></button><div id="praise" hidden aria-live="polite"><b id="amount"></b><span id="earned"></span></div><div id="move" class="pad"><button aria-label="向左" data-key="Left"></button><button aria-label="向右" data-key="Right"></button><button data-key="Up" aria-label="向远处"></button><button data-key="Down" aria-label="向近处"></button></div>
 <div id="acts" class="pad"><button id="flip" data-key="Q">切换</button><button id="use" data-key="E">互动</button><button id="boost" data-key="LeftShift">加速</button><button id="jump" data-key="SpaceBar">跳跃</button></div>
 <div id="hint"></div><div id="task"><b id="step"></b><span id="mission"></span></div><div id="know" hidden></div>
 <div id="kbd"><span><kbd>W A S D</kbd> 移动</span><button data-short="Q"><kbd>Q</kbd>切换时间</button><button data-short="E"><kbd>E</kbd>互动 / 铃击</button><button data-short="LeftShift"><kbd>Shift</kbd><span id="boostKey">加速</span></button><button data-short="SpaceBar"><kbd>空格</kbd>跳跃</button></div></div>
-<section id="intro"><button id="cards" disabled>回信 0/3</button><button id="introShare" aria-label="分享游戏" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span id="shareText">分享</span></button><article>
+<section id="intro"><div id="homeChild" aria-hidden="true"></div><button id="cards" disabled>回信 0/3</button><button id="introShare" aria-label="分享游戏" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span id="shareText">分享</span></button><article>
 <div class="eyebrow"><svg class="dial" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/><path d="M5 26h34m-26 5h18m-12 4h6M12 26a10 10 0 0 1 20 0M22 7v5m-12 1 4 4m20-4-4 4M7 20l3 1m27-1-3 1"/></svg>ECHOES OF DAWN</div>
-<h1>双时之城</h1><b id="fromHome">小满　·　晨光便利店</b><p class="tag" id="requestLine">“妈妈刚下夜班，帮她留一瓶鲜奶吧。”</p>
-<div id="beginRow"><button id="play" class="cta" disabled>载入中</button><button disabled id="select">选关</button></div></article><div id="credit">0.09 秒，锁住鲜活</div></section>
-<section id="sheet" hidden>
+<h1><img src="title.webp" alt="双时之城"></h1><b id="fromHome">小满　·　晨光便利店</b><p class="tag" id="requestLine">“妈妈刚下夜班，帮她留一瓶鲜奶吧。”</p>
+<div id="beginRow"><button id="play" class="cta" disabled>载入中</button><button disabled id="select">选关</button><button id="tryBell" disabled>铃击试炼</button></div></article><div id="credit">0.09 秒，锁住鲜活</div></section>
+<section id="trialResult" hidden><div class="eyebrow">双时之城　/　铃击试炼</div><h2 id="trialHeading"></h2><div id="trialStats"></div><div id="best"></div><div class="row"><button id="leaveTrial">回到首页</button><button id="trialResume">继续</button><button id="retryTrial" class="cta">再战一次</button></div></section><section id="sheet" hidden>
 <div class="eyebrow">双时之城　/　晨光接力</div><h2 id="title">旅程暂停</h2>
 <p id="desc">上、下靠近两侧晨光，左右前进和后退<br>自然时间找线索，城市时间开机器</p>
 <div class="row" id="choose"><button data-stage="One">01　晨露牧场</button><button data-stage="Two">02　鲜奶工厂</button><button data-stage="Three">03　冷链之路</button></div>
@@ -363,7 +428,7 @@ body:not(.touch) #move{display:none}
     <linearGradient id="cream"><stop stop-color="#b0c9c4"/><stop offset=".35" stop-color="#fffee7"/><stop offset="1" stop-color="#dbd9b9"/></linearGradient>
     <linearGradient id="brass"><stop stop-color="#b97848"/><stop offset=".5" stop-color="#fff1bd"/><stop offset="1" stop-color="#df9546"/></linearGradient>
    </defs>
-   <circle r="173" stroke="url(#brass)" fill="url(#teal)" stroke-width="4"/>
+   <circle r="173" stroke="url(#brass)" fill="transparent" stroke-width="2"/>
    <g id="divisions"></g><path d="M0-166V-84" stroke="#fff4cd" stroke-dasharray="3 5" stroke-width="3"/>
    <g id="ringB"></g><g id="ringA"></g>
    <path d="M-13-183H13L0-163Z" fill="#ffe294" stroke="#fffad1" stroke-width="2"/>
@@ -419,4 +484,4 @@ body:not(.touch) #move{display:none}
  <div class="row"><button class="cta" id="deliver">下一站</button><button id="finishMenu">选关</button></div></section>
  <button id="cancel">暂停</button>
 </div>
-<script defer src="play.js?v=grove09"></script></body></html>
+<script defer src="play.js?v=bell121"></script></body></html>
