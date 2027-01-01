@@ -417,16 +417,6 @@ body:not(.touch) #move{display:none}
 .folioMark{font-size:.82em;letter-spacing:.15em;color:#e7c790}
 .folio h2{font:700 2.1em/1.32 'Songti SC','STSong','SimSun',serif;letter-spacing:.09em;margin-top:.12em}
 #bookBack{border:1px solid #d9ba74b0;color:#ffdc9b;background:#0a211d;min-height:38px;padding:.46em 1.22em;border-radius:50px}
-#callNames{margin-left:auto;margin-right:.65em;border:1px solid #81cfaf66;background:#102e24;color:#b4edd7;border-radius:50px;font-size:.89em;padding:.45em .8em;min-height:36px}
-#callNames[aria-pressed="false"]{color:#b7c1ba}
-.sayName{display:none}
-.canRead .sayName{display:inline-flex;margin-left:.32em;width:1.5em;height:1.5em;vertical-align:middle;background:#ffffff0d;border-color:#ffffff29;border-radius:50%}
-@media(orientation:portrait) and (max-width:430px){
- .canRead .folio h2{font-size:1.68em}
- .canRead .folioMark{font-size:.68em;letter-spacing:.06em}
- .canRead #bookBack,.canRead #callNames{font-size:13px;padding:.39em .68em}
- .canRead #specimens h3{font-size:1.04em}
-}
 .infFact{margin:.66em 0 1.13em;color:#dcf6e8}
 .infFact strong{color:#ffda8d;font-weight:650}
 #specimens{display:grid;gap:1em;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -482,7 +472,7 @@ body:not(.touch) #move{display:none}
 <button data-key="R">复位</button><button id="time">自然时间</button><button id="pause" aria-label="暂停和选关"></button></div>
 <button id="medal" aria-label="查看委托和回信"></button><div id="praise" hidden aria-live="polite"><b id="amount"></b><span id="earned"></span></div><div id="move" class="pad"><button aria-label="向左" data-key="Left"></button><button aria-label="向右" data-key="Right"></button><button data-key="Up" aria-label="向远处"></button><button data-key="Down" aria-label="向近处"></button></div>
 <div id="acts" class="pad"><button id="flip" data-key="Q">切换</button><button id="use" data-key="E">互动</button><button id="boost" data-key="LeftShift">加速</button><button id="jump" data-key="SpaceBar">跳跃</button></div>
-<button type="button" id="specHUD" data-guide title="查看致病菌图鉴 (I)"><img id="enemyHead" alt=""><span><span id="enemyRole"></span><b id="enemyLabel" aria-live="polite"></b></span><span class="specScore"><b id="specProgress"></b><span id="specCounter"></span></span></button>
+<button type="button" id="specHUD" data-guide title="查看致病菌图鉴 (I)"><img id="enemyHead" alt=""><span><span id="enemyRole"></span><b id="enemyLabel"></b></span><span class="specScore"><b id="specProgress"></b><span id="specCounter"></span></span></button>
 <div id="hint"></div><div id="task"><b id="step"></b><span id="mission"></span></div><div id="know" hidden></div>
 <div id="kbd"><span><kbd>W A S D</kbd> 移动</span><button data-short="Q"><kbd>Q</kbd>切换时间</button><button data-short="E"><kbd>E</kbd>互动 / 铃击</button><button data-short="LeftShift"><kbd>Shift</kbd><span id="boostKey">加速</span></button><button data-short="SpaceBar"><kbd>空格</kbd>跳跃</button></div></div>
 <section id="intro"><div id="homeChild" aria-hidden="true"></div><button id="cards" disabled>回信 0/3</button><button id="introShare" aria-label="分享游戏" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span id="shareText">分享</span></button><article>
@@ -495,7 +485,7 @@ document.getElementById('first')?.remove()
 </script><button type="button" data-guide id="credit">INF 0.09 秒 · 细菌图鉴</button></section>
 <section id="fieldBook" role="dialog" aria-modal="true" aria-labelledby="fieldTitle" hidden>
  <div class="folio">
-  <header><div><div class="folioMark">双时之城　/　小悦的观察手记</div><h2 id="fieldTitle">致病菌图鉴</h2></div><button id="callNames" type="button" hidden>报幕开</button><button id="bookBack" type="button">返回</button></header>
+  <header><div><div class="folioMark">双时之城　/　小悦的观察手记</div><h2 id="fieldTitle">致病菌图鉴</h2></div><button id="bookBack" type="button">返回</button></header>
   <p class="infFact">悦鲜活采用 <strong>INF 0.09 秒超瞬时杀菌技术</strong>，用于杀灭致病菌。</p>
   <div id="specimens"></div>
   <footer>三场铃战以生乳中可能存在的致病菌为例。造型和战斗是艺术演绎，不代表产品检出或逐菌实测结果。
@@ -1175,45 +1165,6 @@ let stamps=0, previousFocus=null, resumeFromBook=false, lastPlaque='';
 try{stamps=(Number(localStorage.getItem(specimenKey))||0)&7}catch{}
 const microbe=()=>microbes[s.Area-1];
 const specimenImage=()=>art[microbe().id];
-// Use installed Mandarin speech only. Text remains available on every device.
-let announcer=null, reading=null, callNamesOn=true;
-try{callNamesOn=localStorage.getItem('dawn.bell.announce')!=='off'}catch{}
-function checkSpeech(){
- try{
-  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
-  const voices=window.speechSynthesis.getVoices().filter(v=>v.localService&&/^(zh|cmn)([-_]|$)/i.test(v.lang)&&!/HK|MO|yue/i.test(v.lang));
-  announcer=voices.find(v=>/CN|Hans/i.test(v.lang))||voices[0]||null;
-  $('callNames').hidden=!announcer;
-  $('fieldBook').classList.toggle('canRead',!!announcer);
-  label('callNames',callNamesOn?'报幕开':'报幕关');
-  $('callNames').setAttribute('aria-pressed',String(callNamesOn))
- }catch{}
-}
-function quietCall(){
- if(!reading)return;
- reading=null;
- try{window.speechSynthesis.cancel()}catch{}
-}
-function nameCall(words,preview=false){
- quietCall();
- if(!announcer||document.hidden||(!preview&&(!enabled||!callNamesOn)))return;
- try{
-  const call=new SpeechSynthesisUtterance(words);
-  reading=call;call.voice=announcer;call.lang=announcer.lang;
-  call.rate=1.04;call.volume=.88;
-  call.onend=call.onerror=()=>{if(reading===call)reading=null};
-  window.speechSynthesis.speak(call);
- }catch{reading=null}
-}
-checkSpeech();
-try{window.speechSynthesis?.addEventListener('voiceschanged',checkSpeech)}catch{}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)quietCall()});
-$('callNames').onclick=()=>{
- callNamesOn=!callNamesOn;
- try{localStorage.setItem('dawn.bell.announce',callNamesOn?'on':'off')}catch{}
- checkSpeech();quietCall();
- if(callNamesOn&&enabled)nameCall('已开启菌名报幕。');
-};
 function stampSpecimen(){
  const mark=1<<(s.Area-1);
  if(stamps&mark)return;
@@ -1225,17 +1176,10 @@ for(const [j,m] of microbes.entries()){
  el.style.setProperty('--dye',m.color);
  el.innerHTML='<div class="specID"><span>0'+(j+1)+'　'+m.stage+'</span><b></b></div><div class="specArt"><img alt=""></div><div class="caption"><h3>'+m.name+'</h3><p>'+m.shape+'</p></div>';
  el.querySelector('img').src=art[m.id].src;
- const listen=document.createElement('button');
- listen.className='sayName';
- listen.setAttribute('aria-label','听介绍，'+m.name);
- listen.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2Z"/><path d="M15 8q5 4 0 8m3-11q8 7 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
- listen.onclick=()=>nameCall(m.name+'。'+m.shape,true);
- el.querySelector('.caption h3').appendChild(listen);
  $('specimens').appendChild(el);
 }
 function showFieldBook(e){
  if(!$('fieldBook').hidden)return;
- quietCall();checkSpeech();
  previousFocus=e.currentTarget;
  resumeFromBook=active&&!paused&&!mode;
  if(resumeFromBook){paused=true;clearControls();theme.pause();last=0}
@@ -1250,7 +1194,6 @@ function showFieldBook(e){
  $('bookBack').focus({preventScroll:true});
 }
 function closeFieldBook(){
- quietCall();
  $('fieldBook').hidden=true;
  if(resumeFromBook){
   paused=false;clearControls();last=0;delta=0;
@@ -1279,10 +1222,6 @@ addEventListener('keydown',e=>{
 },true);
 function specimenHUD(){
  const m=microbe(), id=m.id+(fog.clearing?'win':'live')+(trial?'t':'c');
- if(announcer&&!fog.announced&&!fog.clearing&&!paused&&active){
-  fog.announced=true;
-  nameCall(m.name);
- }
  if(lastPlaque!==id){
   lastPlaque=id;
   $('specHUD').style.setProperty('--dye',m.color);
@@ -1447,7 +1386,6 @@ function launchTrial(){
  $('trialResult').hidden=true;trialWave(1);trialUI();draw()
 }
 function endTrial(won){
- quietCall();
  trial.over=true;theme.pause();clearControls();paused=true;$('hud').hidden=true;
  $('trialResult').hidden=false;
  label('trialHeading',won?'三种致病菌，全部击败！':trial.leaves?'试炼暂停':'护身叶已用尽');
@@ -2237,7 +2175,6 @@ addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 let last=0,delta=0;
 function begin(level){
- quietCall();
  suspended=false;label('manual',assist?'助跳开':'助跳关');
  if(!gl||lost)return;
  unlock();if(enabled)theme.play().catch(()=>{});clearControls();active=true;paused=false;last=0;delta=0;
@@ -2246,7 +2183,6 @@ function begin(level){
  simulate(1/60);update();draw();
 }
 function showSheet(done){
- quietCall();
  if(trial){endTrial(false);return}
  theme.pause();paused=true;$('target').hidden=true;clearControls();$('hud').hidden=true;$('sheet').hidden=false;
  label('title',done?'鲜活抵达城市':'旅程暂停');
@@ -2265,7 +2201,7 @@ $('select').onclick=()=>{$('intro').hidden=true;showSheet(false);label('title','
 for(const btn of document.querySelectorAll('[data-short]'))btn.onclick=()=>requestAct(btn.dataset.short);
 $('pause').onclick=()=>showSheet(false);
 $('resume').onclick=()=>!active?play():begin(saved?.finished?'One':null);
-$('sound').onclick=()=>{enabled=!enabled;if(!enabled)quietCall();label('sound',enabled?'音效开':'音效关');if(enabled){unlock();playSound('Tap')}};
+$('sound').onclick=()=>{enabled=!enabled;label('sound',enabled?'音效开':'音效关');if(enabled){unlock();playSound('Tap')}};
 for(const el of document.querySelectorAll('[data-stage]'))el.onclick=()=>begin(el.dataset.stage);
 $('full').hidden=!document.fullscreenEnabled;
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
@@ -2273,7 +2209,7 @@ document.addEventListener('fullscreenchange',()=>label('full',document.fullscree
 $('introShare').hidden=$('share').hidden=!location.protocol.startsWith('http');
 $('introShare').onclick=()=>$('share').click();
 $('share').onclick=async()=>{
- const url=location.origin+location.pathname+'?v=inf-bell3';
+ const url=location.origin+location.pathname+'?v=inf-bell4';
  try{
   if(navigator.share)await navigator.share({title:'双时之城',text:'带上铃芽，把 0.09 秒的晨光送到城里！',url});
   else{await navigator.clipboard.writeText(url);if(!$('intro').hidden){label('shareText','已复制');setTimeout(()=>label('shareText','分享'),2400)}else{$('report').hidden=false;label('report','已复制游戏链接')}}
